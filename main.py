@@ -1,19 +1,20 @@
+from stats import get_num_words
+from stats import get_num_characters
+from stats import sort_num_characters
+import sys
+
 def main():
+    #print(sys.argv)
     #print(get_book_text("books/frankenstein.txt"))
-    num_words = get_num_words("books/frankenstein.txt")
+    if len(sys.argv) < 2:
+        print("'Usage: python3 main.py <path_to_book>'")
+        sys.exit(1)
+    num_words = get_num_words(sys.argv[1])
     print(f"Found {num_words} total words")
+    sort_num_characters(get_num_characters(sys.argv[1]))
+    
 
-def get_book_text(book_path):
-    with open(book_path) as f:
-        book_contents = f.read()
-        return book_contents
 
-def get_num_words(book_path):
-    word_list = get_book_text(book_path).split()
-    count = 0
-    for word in word_list:
-        count += 1
-    return count
 
 
 main()
